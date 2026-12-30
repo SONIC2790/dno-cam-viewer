@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DNO.CAM Viewer
+Name[ru]=DNO.CAM Viewer — видеонаблюдение
+Comment=Live view and archive of IP cameras (RTSP, ONVIF)
+Comment[ru]=Просмотр и архив IP-камер (RTSP, ONVIF)
+Exec=dnocam-viewer
+Icon=dnocam-viewer
+Terminal=false
+Categories=AudioVideo;Video;Player;

@@ -1,0 +1,31 @@
+// Template: CMake fills in the version and the icon path (Explorer / Task Manager)
+IDI_ICON1 ICON "@APP_ICO@"
+
+1 VERSIONINFO
+FILEVERSION     @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION  @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x40004L
+FILETYPE        0x1L
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041904b0"
+        BEGIN
+            VALUE "CompanyName",      "DNO-iT\0"
+            VALUE "FileDescription",  "DNO.CAM Viewer\0"
+            VALUE "FileVersion",      "@PROJECT_VERSION@\0"
+            VALUE "InternalName",     "DNO.CAM Viewer\0"
+            VALUE "LegalCopyright",   "(c) DNO-iT, https://dno-it.ru\0"
+            VALUE "OriginalFilename", "DNO.CAM Viewer.exe\0"
+            VALUE "ProductName",      "DNO.CAM Viewer\0"
+            VALUE "ProductVersion",   "@PROJECT_VERSION@\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x419, 1200
+    END
+END

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141619">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>DNO.CAM Viewer</title>
+<link rel="icon" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<!-- Вход -->
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="login-box" autocomplete="on">
+    <img src="/logo.png" alt="" class="login-logo">
+    <h1>DNO.CAM <b>VIEWER</b></h1>
+    <label>Пользователь<input id="loginUser" name="username" autocomplete="username" required></label>
+    <label>Пароль<input id="loginPass" name="password" type="password" autocomplete="current-password" required></label>
+    <div id="loginError" class="error" hidden></div>
+    <button type="submit" class="primary">Войти</button>
+    <p class="hint">Пользователи и пароли — как в программе (Настройки → «Пользователи и доступ»).</p>
+  </form>
+</div>
+
+<!-- Программа -->
+<div id="app" class="app" hidden>
+  <header class="header">
+    <button id="burger" class="icon-btn burger" title="Список камер" aria-label="Список камер">☰</button>
+    <div class="brand"><img src="/logo.png" alt=""><span>DNO.CAM <b>VIEWER</b></span></div>
+    <nav class="tabs">
+      <button data-page="live" class="tab active">Просмотр</button>
+      <button data-page="archive" class="tab">Архив</button>
+    </nav>
+    <div class="spacer"></div>
+    <span id="clock" class="clock"></span>
+    <span id="userName" class="user"></span>
+    <button id="logout" class="icon-btn" title="Выйти" aria-label="Выйти">⎋</button>
+  </header>
+
+  <div class="body">
+    <aside id="side" class="side">
+      <input id="search" type="search" placeholder="Поиск устройства или канала" autocomplete="off">
+      <div id="tree" class="tree"></div>
+    </aside>
+    <div id="sideShade" class="side-shade"></div>
+
+    <!-- Живое видео -->
+    <section id="page-live" class="page">
+      <div id="grid" class="grid"></div>
+      <div class="bar">
+        <select id="viewSel" title="Вид (из программы)"></select>
+        <select id="layoutSel" title="Раскладка"></select>
+        <div class="spacer"></div>
+        <button id="ptzBtn" class="btn" title="PTZ-управление выбранной камерой" disabled>✥ PTZ</button>
+        <button id="fsBtn" class="icon-btn" title="Во весь экран">⛶</button>
+      </div>
+    </section>
+
+    <!-- Архив -->
+    <section id="page-archive" class="page" hidden>
+      <div class="arch-top">
+        <span id="archCam" class="arch-cam">Выберите камеру в списке</span>
+        <div id="archSrc" class="seg" title="Откуда архив">
+          <button data-src="device" class="active">Устройства</button><button data-src="server">Сервер записи</button>
+        </div>
+        <div class="spacer"></div>
+        <button id="dayPrev" class="icon-btn" title="Предыдущий день">‹</button>
+        <input id="archDate" type="date">
+        <button id="dayNext" class="icon-btn" title="Следующий день">›</button>
+      </div>
+      <div id="archPlayer" class="arch-player">
+        <video id="archVideo" muted playsinline></video>
+        <img id="archImg" alt="" hidden>
+        <div id="archMsg" class="tile-msg">Выберите камеру и время на шкале</div>
+      </div>
+      <div class="arch-controls">
+        <button id="archBack" class="btn" title="Назад 30 с">−30 с</button>
+        <button id="archPlay" class="btn primary" title="Пауза / продолжить">❚❚</button>
+        <button id="archFwd" class="btn" title="Вперёд 30 с">+30 с</button>
+        <span id="archTime" class="arch-time">--:--:--</span>
+        <div class="spacer"></div>
+        <button id="zoomOut" class="icon-btn" title="Шкала: крупнее период">−</button>
+        <button id="zoomIn" class="icon-btn" title="Шкала: подробнее">+</button>
+        <button id="archFs" class="icon-btn" title="Во весь экран">⛶</button>
+      </div>
+      <canvas id="timeline" class="timeline"></canvas>
+      <div class="legend">
+        <span><i class="k-continuous"></i>Непрерывная</span><span><i class="k-motion"></i>Движение</span>
+        <span><i class="k-alarm"></i>Тревога</span><span><i class="k-manual"></i>Вручную</span>
+        <span id="archStatus" class="hint"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- PTZ -->
+  <div id="ptz" class="ptz" hidden>
+    <div class="ptz-head"><b id="ptzTitle">PTZ</b><button id="ptzClose" class="icon-btn" aria-label="Закрыть">✕</button></div>
+    <div id="ptzStatus" class="hint"></div>
+    <div id="ptzControls">
+      <div class="ptz-pad">
+        <button data-p="-1" data-t="1">↖</button><button data-p="0" data-t="1">▲</button><button data-p="1" data-t="1">↗</button>
+        <button data-p="-1" data-t="0">◀</button><button id="ptzStop">■</button><button data-p="1" data-t="0">▶</button>
+        <button data-p="-1" data-t="-1">↙</button><button data-p="0" data-t="-1">▼</button><button data-p="1" data-t="-1">↘</button>
+      </div>
+      <div class="ptz-row"><span>Зум</span><button data-z="-1">−</button><button data-z="1">+</button></div>
+      <div class="ptz-row" id="ptzFocusRow"><span>Фокус</span><button data-f="-1">−</button><button data-f="1">+</button></div>
+      <div class="ptz-row"><span>Скорость</span><input id="ptzSpeed" type="range" min="1" max="8" value="5"></div>
+      <div class="ptz-row"><select id="ptzPresets"></select><button id="ptzGo" class="btn">Перейти</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Лицензии и сторонние компоненты DNO.CAM 1.7.14
+
+Собственный код доступен для чтения по лицензии [Freeware + restricted Source Available (No Derivatives)](../LICENSE.txt), которая не является Open Source по определению OSI и не отменяет права на отдельно лицензируемые сторонние компоненты. Название, логотип, авторство и собственные исходники защищены условиями лицензии.
+
+Дистрибутивы Windows и ROSA включают соответствующие уведомления и заменяемые LGPL-библиотеки. [Сторонние исходники и конфигурации](../releases/1.7.14/third-party-sources/) и [контрольные суммы](../releases/1.7.14/SHA256SUMS.txt). Точная история 1.7.13 закрыта, лицензии и исходники прежних дистрибутивов сохранены отдельно у правообладателя; их можно запросить через DNO-iT.
+
+Встроенные FFmpeg 7.1.2 (Windows) / 6.1.2 (ROSA) собраны с отключёнными native H.264, HEVC и AAC программными декодерами и native AAC encoder, но с сохранённым RTSP playback_clock, pass-through, G711/PCM/MJPEG. Используются системные/аппаратные пути декодирования; отдельно полученный совместимый runtime опционален. Cisco OpenH264 DLL и проприетарные vendor SDK не поставляются. Дополнительные системные кодеки и драйверы могут иметь отдельные условия. Точное происхождение сборки Qt/Mesa и патентные права по территориям требуют отдельной оценки; бесплатность/LGPL не означают универсальную патентную лицензию.
+
+Проверки: [отчёт релиза](../releases/1.7.14/VERIFICATION-REPORT.md). Официальные источники: [FFmpeg Legal](https://ffmpeg.org/legal.html), [Qt LGPL](https://www.qt.io/development/open-source-lgpl-obligations), [AVC/H.264](https://www.via-la.com/licensing-programs/avc-h-264/), [HEVC](https://accessadvance.com/faq/), [AAC](https://www.via-la.com/licensing-programs/aac/), [Cisco OpenH264](https://www.openh264.org/BINARY_LICENSE.txt).

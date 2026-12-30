@@ -1,0 +1,20 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+ExitProcess@4
+FreeLibrary@4
+GetACP@0
+GetProcAddress@8
+GetShortPathNameW@12
+GetStdHandle@4
+LoadLibraryExW@12
+lstrcatA@8
+lstrcatW@8
+lstrlenA@4
+MultiByteToWideChar@24
+PeekNamedPipe@24
+ReadFile@20
+SetCurrentDirectoryW@4
+SetErrorMode@4
+Sleep@4
+WideCharToMultiByte@32
+WriteFile@20

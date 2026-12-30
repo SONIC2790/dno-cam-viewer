@@ -1,0 +1,18 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>app_icon.png</file>
+        <file>app_icon_512.png</file>
+        <file>dno_logo.png</file>
+        <file>dno_logo_black.png</file>
+        <file>check.svg</file>
+        <file>check_partial.svg</file>
+        <file>spin_plus.svg</file>
+        <file>spin_minus.svg</file>
+    </qresource>
+    <qresource prefix="/web">
+        <file alias="index.html">web/index.html</file>
+        <file alias="app.js">web/app.js</file>
+        <file alias="app.css">web/app.css</file>
+    </qresource>
+</RCC>

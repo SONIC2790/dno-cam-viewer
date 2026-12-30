@@ -1,0 +1,72 @@
+DNO.CAM Viewer / Recorder 1.7.13 — binary provenance / 2026-12-30
+
+Packaging-only compliance refresh. Application executables and dependency DLLs unchanged.
+
+MinGW-W64 GCC 8.1.0 x86_64 posix-seh rt_v6-rev0 (build-info 2018-05-12; released 2018-05-24).
+Official binary package: https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z/download
+SHA256 853970527b5de4a55ec8ca4d3fd732c00ae1c69974cc930c82604396d43e79f8
+Publisher checksum: https://sourceforge.net/p/mingw-w64/mailman/message/36325297/
+Corresponding source archive: https://sourceforge.net/projects/mingw-w64/files/Toolchain%20sources/Personal%20Builds/mingw-builds/8.1.0/src-8.1.0-release-rt_v6-rev0.tar.7z/download
+SHA256 edceeb13b3de254c559132e7951968611dad77b83b2e801037c9d20b40cd60ca
+The same source archive is included, unchanged, in Third-Party-Source.zip; its TAR contains src/gcc-8.1.0/libgcc, src/gcc-8.1.0/libstdc++-v3, and src/mingw-w64/mingw-w64-libraries/winpthreads. Archive integrity tested.
+Original toolchain build-info and historical scripts included. The exact upstream source release supersedes previous approximating archive versions. GCC runtime exception permits compilation/linking of own code; independent runtime library sources are provided separately.
+Byte-identical runtime DLLs from official binary package:
+438ae82ffd621a2413199155574cc85681f8986f05420b1485aa4be936c3bc0b  libgcc_s_seh-1.dll
+72ce15df7c50e8d0ca57701b0b37394942e5348654505fcb993873b515dfd1d0  libstdc++-6.dll
+5bbef249a0d00e2d32c699d0bbe89f714ebeb872b3990a5cbeccb1d89f63e5e8  libwinpthread-1.dll
+
+Original Qt-provided software OpenGL fallback (Mesa 12.0.0-rc2, LLVM 3.6.2); kept because VideoGrid is QOpenGLWidget.
+Official binary archive: https://download.qt.io/development_releases/prebuilt/llvmpipe/windows/opengl32sw-64-mesa_12_0_rc2.7z
+Mirror used: https://ftp.fau.de/qtproject/development_releases/prebuilt/llvmpipe/windows/opengl32sw-64-mesa_12_0_rc2.7z
+Archive SHA256 2a0d2f92c60e0962ef5f6039d3793424c6f39e49ba27ac04a5b21ca4ae012e15
+Byte-identical extracted opengl32sw.dll SHA256 963641a718f9cae2705d5299eae9b7444e84e72ab3bef96a691510dd05fa1da4
+Mesa/LLVM notices are in MESA-NOTICES.txt and LLVM-NOTICES.txt. These permissive licenses require attribution and license texts; exact upstream version archives are included additionally. No claim of reproducing the upstream DLL bit-for-bit from its historical build recipe.
+Original build documentation: https://wiki.qt.io/MesaLlvmpipe
+
+All 27 Qt 5.15.2 Qt/ANGLE DLLs, plugins and .qm translations also match the five official Qt module packages byte-for-byte, downloaded from the Qt official mirror and SHA1-matched to official metadata: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/ (qtbase cf5936239d84a471c9f44bde6959edb7b350d106; qtmultimedia a38a0f01e05dbe4160dfc543c50fe1d0500b6943; qtsvg 9604244c450047f259b53665528011bd3c42573a; qtimageformats 9cd3004b8b4b73706c74b8aa332f4b3d9ef1a2; qttranslations 24bf410142b3dbf490639112846a7fd7b043b693). FFmpeg 7.1.2 shipped Windows DLLs match the local custom FFmpeg build by SHA256. Linux bundled FFmpeg 6.1.2 and go2rtc source information in the accompanying source package. FFmpeg RTSP patch and both build recipes provided. Qt LGPL source modules provided and dynamic replacement allowed.
+
+This does NOT grant patent rights. H.264/H.265/AAC patent conditions remain a separate jurisdiction/use-specific determination; do not infer authorization from LGPL/MIT or free distribution.
+
+Windows file SHA256 (every DLL/EXE and .qm):
+d7caa7d278276eb2a351f680ccf9180cb1a830302bfcc4fff64e0d82d41af1c2  audio/qtaudio_windows.dll
+52534918023c27f7fd5b4ac8e9d763b48b375ce1ffadd999e89493c50089cb4a  avcodec-61.dll
+ace42451d9fb7f83839890cb536fd91d2f659abdf0bb7d9668dad814b78e4243  avformat-61.dll
+a8cf85203d8f20262f3d1a32632314b628d8ba82b934c6d9bee18583a9cb1928  avutil-59.dll
+f57c87490f18899e5980c24a504896ad86b595848de8d23846871fda0cb93503  bearer/qgenericbearer.dll
+b23e7ed3041596a4fa2b42d989b406101600c6c5d4af8db839b992d763684044  DNO.CAM Viewer.exe
+784bf92ef364f28f187021abc2e01f8a62777e3db6e02f40371da334cf5a2537  dnocam-dahua32.exe
+f7116e4b309e9074ed9160b7bf54bf7e31068068aa1c8121c63d2a1e4cc18241  dnocam-hik32.exe
+b6f605d466906cff84268e37221d51c3c0e2c676bae2030571085831e8c0e599  dnocam-hik64.exe
+6c7c2ab7e354eb74a588bf7be21d8682c967c75f349a292e25e097fc65889b8e  dnocam-recorder.exe
+a835f99c0c77471b53f5b6da1c1b114935cfd58438dbe5fa247da37443533fd5  go2rtc/go2rtc_windows_amd64.exe
+e458a825d98be0c0a60e8fa50ded20d21f36a84141ba78422466611a6f790968  iconengines/qsvgicon.dll
+d50521b169a6326aef57437e6e51efd4bfad298f958cf51b778a5990c3311a68  imageformats/qgif.dll
+497013b978978761e372779d724232a1874f0c00624e83dd66bc30915c672f4e  imageformats/qicns.dll
+a721b24ca1fa0187891ec899a8a0e969e4e2c3a7d1d01edc97ceffea9e379026  imageformats/qico.dll
+830442002bb18dc98a97090942cf8dd892d264e6031123c856e2acee8b2d89d7  imageformats/qjpeg.dll
+eb6861b1577f7ebc210a8120198c199e24b666f79b67b28f64aaeb77331378ad  imageformats/qsvg.dll
+b70dc43d84d08222b7175a2a5e2452db95f3ebecf0dedf4485ae087acaa76f74  imageformats/qtga.dll
+62e080d982fb454ba8650a4a70894aba823e9c2d6c24902fba170a3c4b87a969  imageformats/qtiff.dll
+de00e10787fcab379b14eccaa1dddf508a93dc05b94a35bacc71e6a3781f686d  imageformats/qwbmp.dll
+68c67b346722bb40114306ebeb74ce0a1e6e8783b785fd303a2f58ed258c425a  imageformats/qwebp.dll
+b1070d55627c2899d5928eff2f2e3187537162e93e189458fadd7ccfd6a2ca3d  libEGL.dll
+438ae82ffd621a2413199155574cc85681f8986f05420b1485aa4be936c3bc0b  libgcc_s_seh-1.dll
+138ca7e61f59826d72b60480db3fec7a3b58de008d146d8699e97b5838240a4c  libGLESv2.dll
+72ce15df7c50e8d0ca57701b0b37394942e5348654505fcb993873b515dfd1d0  libstdc++-6.dll
+5bbef249a0d00e2d32c699d0bbe89f714ebeb872b3990a5cbeccb1d89f63e5e8  libwinpthread-1.dll
+db80a489abbef07409d95d44559a33533cd2194004879bdc39e4c610ee250f04  mediaservice/dsengine.dll
+1cd16ecaf71663b2674056edb22118fc351a47915871f594508afea38fa8629e  mediaservice/qtmedia_audioengine.dll
+963641a718f9cae2705d5299eae9b7444e84e72ab3bef96a691510dd05fa1da4  opengl32sw.dll
+5420275c89725866b70bd24b7b556222ff7ea47fd1effdecef0d0a1c20405c43  platforms/qwindows.dll
+8dc79b4453814671dd272f58b4d59a63223813f929cc420c1f782ceca05ca20e  playlistformats/qtmultimedia_m3u.dll
+858abb9ddcb3cd4fa15c01d3cd64ff4371a79516b02bc3df20590a82161fba55  Qt5Core.dll
+8bcf807aaf2419843a778994187fa4a2fe9e2d926435ed8add3e670935b3f9aa  Qt5Gui.dll
+78a6d624e97165838ea51072687b9d9d83181bac0b52bba9dee23d13fa53d573  Qt5Multimedia.dll
+7660849b5647d0cd1c893fd0f977474df7b968bfae17cec79dbc77359f4e01f3  Qt5Network.dll
+25ad9cf13bbef3b7f7f99c8effc25aedd20dcf8b2455e4b685ebb27d510f9ecc  Qt5Svg.dll
+f1cdc4e0717d054a654373c52d98b8730d4dfd48eac0e5d9f518d9cede45fcdd  Qt5Widgets.dll
+1622ebfa4b5430ced830fd447b20e1618059507b642babb4aa55f02550eafae2  styles/qwindowsvistastyle.dll
+1c9f981e484c1cff9fe1abf293e0c1c761466f0644a5a0e142571b17d0b9c1fc  swresample-5.dll
+f974da4a870e305704126de60a7e6321ecebe709e3b2acab5300be991adf59bc  swscale-8.dll
+3da6605668f9178d11a838c4515478084dcfb4f9cf22f99d7a92b492db9c224b  translations/qtbase_ru.qm
+32c1118415f25a378d356cf01652393c8f9063145bc8f8a93c4f992166fa9d4d  translations/qtmultimedia_ru.qm

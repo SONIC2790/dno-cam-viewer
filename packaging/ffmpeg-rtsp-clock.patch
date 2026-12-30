@@ -1,0 +1,36 @@
+--- a/libavformat/rtsp.h
++++ b/libavformat/rtsp.h
+@@ -415,6 +415,12 @@
+      */
+     char *user_agent;
+ 
++    /**
++     * DNO.CAM: absolute start for the first PLAY ("Range: clock=<value>-"), e.g. 20261115T160332Z.
++     * Hikvision SD-card playback ignores npt and seeks only by clock.
++     */
++    char *playback_clock;
++
+     char default_lang[4];
+     int buffer_size;
+     int pkt_size;
+--- a/libavformat/rtsp.c
++++ b/libavformat/rtsp.c
+@@ -103,6 +103,7 @@
+     { "timeout", "set timeout (in microseconds) of socket I/O operations", OFFSET(stimeout), AV_OPT_TYPE_INT64, {.i64 = 0}, INT_MIN, INT64_MAX, DEC },
+     COMMON_OPTS(),
+     { "user_agent", "override User-Agent header", OFFSET(user_agent), AV_OPT_TYPE_STRING, {.str = LIBAVFORMAT_IDENT}, 0, 0, DEC },
++    { "playback_clock", "absolute start time for PLAY (Range: clock=VALUE-)", OFFSET(playback_clock), AV_OPT_TYPE_STRING, {.str = NULL}, 0, 0, DEC },
+     { NULL },
+ };
+ 
+--- a/libavformat/rtspdec.c
++++ b/libavformat/rtspdec.c
+@@ -563,6 +563,8 @@
+         }
+         if (rt->state == RTSP_STATE_PAUSED) {
+             cmd[0] = 0;
++        } else if (rt->playback_clock && rt->playback_clock[0] && !rt->seek_timestamp) {
++            snprintf(cmd, sizeof(cmd), "Range: clock=%s-\r\n", rt->playback_clock);
+         } else {
+             snprintf(cmd, sizeof(cmd),
+                      "Range: npt=%"PRId64".%03"PRId64"-\r\n",

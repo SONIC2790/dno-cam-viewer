@@ -1,0 +1,22 @@
+--- a/libavformat/demux.c
++++ b/libavformat/demux.c
+@@ -71,6 +71,19 @@
+ static const AVCodec *find_probe_decoder(AVFormatContext *s, const AVStream *st, enum AVCodecID codec_id)
+ {
+     const AVCodec *codec;
++
++    /* DNO.CAM restricted runtime: probing a compressed RTSP/file stream
++     * must not instantiate hardware decoders just to read codec parameters.
++     * Parsers supply metadata; the application explicitly selects hardware
++     * only for actual playback. This also keeps remux available without GPU. */
++#if !CONFIG_H264_DECODER
++    if (codec_id == AV_CODEC_ID_H264)
++        return NULL;
++#endif
++#if !CONFIG_HEVC_DECODER
++    if (codec_id == AV_CODEC_ID_HEVC)
++        return NULL;
++#endif
+ 
+ #if CONFIG_H264_DECODER
+     /* Other parts of the code assume this decoder to be used for h264,

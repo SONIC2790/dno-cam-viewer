@@ -1,0 +1,31 @@
+# Служба записи DNO.CAM Viewer (сервер видеозаписи).
+# Данные и настройки: /var/lib/dnocam-recorder (ключ шифрования паролей камер, журнал recorder.log).
+# API — только 127.0.0.1:8095 (программа на этом компьютере).
+[Unit]
+Description=DNO.CAM Recorder (video recording server)
+Wants=network-online.target
+After=network-online.target local-fs.target remote-fs.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/sysconfig/dnocam-recorder
+ExecStart=/usr/bin/dnocam-recorder
+StateDirectory=dnocam-recorder
+StateDirectoryMode=0700
+UMask=0027
+Restart=on-failure
+RestartSec=10
+# Дописать файлы при остановке
+TimeoutStopSec=40
+KillSignal=SIGTERM
+# Диски записи выбирает администратор (любые точки монтирования), поэтому служба от root;
+# системные каталоги — только чтение.
+ProtectSystem=full
+PrivateTmp=true
+NoNewPrivileges=true
+Nice=-2
+IOSchedulingClass=best-effort
+IOSchedulingPriority=2
+
+[Install]
+WantedBy=multi-user.target
